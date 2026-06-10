@@ -4,6 +4,26 @@
 
 let currentUser = "";
 
+// --- Persistence (localStorage) ---
+function savedUser() {
+  return localStorage.getItem("vlc_user") || "";
+}
+function saveUser(name) {
+  localStorage.setItem("vlc_user", name);
+}
+function clearUser() {
+  localStorage.removeItem("vlc_user");
+}
+
+// --- Auto-login on page load ---
+window.addEventListener("DOMContentLoaded", () => {
+  const stored = savedUser();
+  if (stored) {
+    currentUser = stored;
+    goToLibrary();
+  }
+});
+
 // --- Device detection ---
 function isDesktop() {
   return !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
@@ -29,6 +49,8 @@ function checkName() {
   const raw = document.getElementById("nameInput").value.trim();
   if (!raw) return;
   currentUser = raw;
+
+  saveUser(raw);
 
   if (isTiya(raw)) {
     spawnHearts();
@@ -71,6 +93,8 @@ function goToLibrary() {
 }
 
 function goBack() {
+  clearUser();
+  currentUser = "";
   showScreen("screen-name");
   document.getElementById("nameInput").value = "";
 }
@@ -143,6 +167,63 @@ function openSeries(series) {
           ${desktop ? `
           <a class="ep-btn ep-vlc" href="${vlcHref}" title="Open directly in VLC">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            Open in VLC
+          </a>` : ""}
+        ` : `<span class="ep-locked">🔒</span>`}
+      </div>
+    `;
+    list.appendChild(item);
+  });
+
+  // Update the hint banner based on device
+  const hintInner = document.querySelector(".vlc-hint-inner");
+  if (hintInner) {
+    if (desktop) {
+      hintInner.innerHTML = `
+        <span>💻</span>
+        <div>
+          <strong>On PC / Mac:</strong>
+          Click <em>"Open in VLC"</em> — VLC will launch and start playing automatically. Make sure VLC is installed.
+          <br/><span style="opacity:0.7;font-size:0.85em">If it doesn't open, copy the link and use <em>Media → Open Network Stream</em> in VLC.</span>
+        </div>
+      `;
+    } else {
+      hintInner.innerHTML = `
+        <span>📱</span>
+        <div>
+          <strong>How to stream on iPhone/Android:</strong>
+          Copy link → Open VLC → Tap "More" (•••) → "Open Network Stream" → Paste & Play
+        </div>
+      `;
+    }
+  }
+
+  showScreen("screen-episodes");
+}
+
+function copyLink(link, btn) {
+  navigator.clipboard.writeText(link).then(() => {
+    const orig = btn.innerHTML;
+    btn.innerHTML = "✓ Copied!";
+    btn.style.background = "#22c55e";
+    btn.style.color = "#fff";
+    setTimeout(() => {
+      btn.innerHTML = orig;
+      btn.style.background = "";
+      btn.style.color = "";
+    }, 2000);
+  }).catch(() => {
+    // fallback for older iOS
+    const ta = document.createElement("textarea");
+    ta.value = link;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+    btn.innerHTML = "✓ Copied!";
+    setTimeout(() => btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Copy Link`, 2000);
+  });
+}
             Open in VLC
           </a>` : ""}
         ` : `<span class="ep-locked">🔒</span>`}
