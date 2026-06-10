@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Series Library 🎬</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- SCREEN 1: Name Entry -->
+  <div id="screen-name" class="screen active">
+    <div class="name-bg">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+    </div>
+    <div class="name-card">
+      <div class="lock-icon">🎬</div>
+      <h1 class="name-title">Who's watching?</h1>
+      <p class="name-sub">Enter your name to continue</p>
+      <input type="text" id="nameInput" class="name-input" placeholder="Your name..." autocomplete="off" />
+      <button class="name-btn" onclick="checkName()">
+        <span>Enter</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <p id="name-error" class="name-error hidden">Hmm, I don't recognize that name 🤔</p>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: Tiya Welcome -->
+  <div id="screen-tiya" class="screen">
+    <div class="welcome-bg">
+      <div class="heart-float" id="hearts"></div>
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+    </div>
+    <div class="welcome-card" id="welcomeCard">
+      <div class="welcome-emoji">🌸</div>
+      <p class="welcome-from">A message from Priyanshu</p>
+      <h1 class="welcome-heading">Hey there,<br/><em>my sweetheart</em> 💕</h1>
+      <p class="welcome-msg">
+        Every time you smile while watching something, the whole world gets a little brighter.
+        This little corner of the internet is yours — made with love, just for you.
+        Sit back, get cozy, and enjoy every episode. You deserve all good things. 🌷
+      </p>
+      <p class="welcome-sign">— Made with 💗 by Priyanshu</p>
+      <button class="welcome-btn" onclick="goToLibrary()">
+        Let's watch something ✨
+      </button>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: Generic Welcome -->
+  <div id="screen-generic" class="screen">
+    <div class="generic-bg">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+    </div>
+    <div class="generic-card">
+      <div class="generic-icon">👋</div>
+      <h1 class="generic-heading">Welcome, <span id="genericName"></span>!</h1>
+      <p class="generic-msg">A hearty welcome from Priyanshu 🎉<br/>Your personal series library awaits.</p>
+      <button class="welcome-btn" onclick="goToLibrary()">Explore Library →</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: Main Library -->
+  <div id="screen-library" class="screen">
+    <header class="lib-header">
+      <div class="lib-logo">🎬 Series Library</div>
+      <button class="lib-back" onclick="goBack()">← Switch User</button>
+    </header>
+    <main class="lib-main">
+      <div class="lib-greeting" id="libGreeting"></div>
+      <div class="series-grid" id="seriesGrid"></div>
+    </main>
+  </div>
+
+  <!-- SCREEN 5: Episodes -->
+  <div id="screen-episodes" class="screen">
+    <div class="ep-header">
+      <button class="ep-back" onclick="goToLibrary()">← Back</button>
+      <h2 class="ep-title" id="epTitle"></h2>
+    </div>
+    <div class="ep-banner" id="epBanner"></div>
+    <div class="ep-list" id="epList"></div>
+    <div class="vlc-hint">
+      <div class="vlc-hint-inner">
+        <span>📱</span>
+        <div>
+          <strong>How to stream on iPhone/Android:</strong>
+          Copy link → Open VLC → Tap "More" (•••) → "Open Network Stream" → Paste & Play
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
